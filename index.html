@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SaldoZen Premium</title>
+
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0f172a">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+
+<link rel="stylesheet" href="style.css">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+
+<body>
+
+<div id="splash">
+  <h1>💎 SaldoZen</h1>
+</div>
+
+<header>💎 SaldoZen Premium</header>
+
+<div class="container">
+
+<div class="card">
+<input id="nome" placeholder="Seu nome">
+<input id="salario" type="number" placeholder="Seu salário">
+<input id="numero" placeholder="WhatsApp (DDD + número)">
+<input id="meta" type="number" placeholder="Meta de economia">
+
+<button onclick="toggleTema()">🌗 Tema</button>
+
+<h2 id="saldo">R$ 0</h2>
+
+<p>💸 Gasto: <span id="gasto">0</span></p>
+<p>📈 Investido: <span id="investido">0</span></p>
+<p>💰 Livre: <span id="livre">0</span></p>
+
+<div id="alerta"></div>
+<p id="metaInfo"></p>
+</div>
+
+<canvas id="grafico"></canvas>
+
+<h3>Contas</h3>
+<div id="contas"></div>
+
+<h3>Investimentos</h3>
+<div id="invest"></div>
+
+</div>
+
+<div class="barra">
+<button onclick="addConta()">+ Conta</button>
+<button onclick="addInvest()">+ Invest</button>
+<button onclick="extrato()">📄</button>
+<button onclick="gerarPDF()">PDF</button>
+<button onclick="limparTudo()">🧹</button>
+</div>
+
+<script src="app.js"></script>
+
+<script>
+if ("serviceWorker" in navigator") {
+ navigator.serviceWorker.register("sw.js");
+}
+</script>
+
+</body>
+</html>
